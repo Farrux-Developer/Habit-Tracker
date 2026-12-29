@@ -8,6 +8,7 @@ export function middleware(request: NextRequest) {
     const githubReleasesUrl = `https://github.com/${repoOwner}/${repoSlug}/releases`;
 
     return NextResponse.redirect(new URL(githubReleasesUrl));
+    return NextResponse.redirect(new URL(githubReleasesUrl, request.url));
   }
 
   return NextResponse.next();
